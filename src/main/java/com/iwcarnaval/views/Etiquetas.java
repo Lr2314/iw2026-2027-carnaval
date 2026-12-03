@@ -1,7 +1,9 @@
 package com.iwcarnaval.views;
 
 import com.iwcarnaval.actuacion.TipoPieza;
-import com.iwcarnaval.agrupacion.Categoria;
+import com.iwcarnaval.agrupacion.CuerdaVoz;
+import com.iwcarnaval.agrupacion.Instrumento;
+import com.iwcarnaval.agrupacion.RolComponente;
 import com.iwcarnaval.agrupacion.EstadoInscripcion;
 import com.iwcarnaval.agrupacion.Modalidad;
 import com.iwcarnaval.common.Nota;
@@ -13,6 +15,14 @@ import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.Locale;
 
+/**
+ * Textos para el usuario. Las enumeraciones del dominio ({@code PADEL}) se traducen aquí a
+ * etiquetas legibles ({@code «Pádel»}): el formato y los textos son de la presentación, no del
+ * negocio: la regla seguiría siendo cierta en una hoja de papel, el texto no.
+ *
+ * <p>Usa <b>expresiones {@code switch}</b> de Java moderno: devuelven un valor y el
+ * compilador comprueba que se cubren todos los casos.</p>
+ */
 public final class Etiquetas {
 
     private static final Locale ES = Locale.of("es", "ES");
@@ -30,14 +40,6 @@ public final class Etiquetas {
         };
     }
 
-    public static String categoria(Categoria c) {
-        return c == null ? "" : switch (c) {
-            case ADULTOS -> "Adultos";
-            case JUVENIL -> "Juvenil";
-            case INFANTIL -> "Infantil";
-        };
-    }
-
     public static String fase(Fase f) {
         return f == null ? "" : switch (f) {
             case PRELIMINAR -> "Preliminar";
@@ -49,9 +51,10 @@ public final class Etiquetas {
 
     public static String estado(EstadoInscripcion e) {
         return e == null ? "" : switch (e) {
-            case PENDIENTE_FIANZA -> "Pendiente de fianza";
-            case CONFIRMADA -> "Confirmada";
-            case RETIRADA -> "Retirada";
+            case BORRADOR -> "Borrador";
+            case INSCRITA -> "Inscrita";
+            case SUBSANACION_PENDIENTE -> "Subsanación pendiente";
+            case BAJA_COMUNICADA -> "Baja comunicada";
         };
     }
 
@@ -59,18 +62,67 @@ public final class Etiquetas {
         return t == null ? "" : switch (t) {
             case PRESENTACION -> "Presentación";
             case PASODOBLE -> "Pasodoble";
+            case TANGO -> "Tango";
             case CUPLE -> "Cuplé";
-            case ESTRIBILLO -> "Estribillo";
             case POPURRI -> "Popurrí";
+            case PARODIA -> "Parodia";
+            case TEMA_LIBRE -> "Tema libre";
         };
     }
 
     public static String rol(Rol r) {
         return r == null ? "" : switch (r) {
-            case MUNICIPAL -> "Personal municipal";
+            case MUNICIPAL -> "Administrador";
             case JURADO -> "Jurado";
             case AGRUPACION -> "Agrupación";
         };
+    }
+
+    public static String modalidadPlural(Modalidad m) {
+        return m == null ? "" : switch (m) {
+            case COMPARSA -> "Comparsas";
+            case CHIRIGOTA -> "Chirigotas";
+            case CORO -> "Coros";
+            case CUARTETO -> "Cuartetos";
+        };
+    }
+
+    /** @return identificador de la modalidad para direcciones web y clases de estilo */
+    public static String slug(Modalidad m) {
+        return m.name().toLowerCase();
+    }
+
+    public static String rolComponente(RolComponente r) {
+        return r == null ? "" : switch (r) {
+            case INTERPRETE -> "Componente";
+            case RONDALLA -> "Rondalla";
+            case APOYO -> "Apoyo en el teatro";
+        };
+    }
+
+    public static String cuerda(CuerdaVoz c) {
+        return c == null ? "" : switch (c) {
+            case PRIMERA -> "Primera";
+            case SEGUNDA -> "Segunda";
+            case TERCERA -> "Tercera";
+            case CUARTA -> "Cuarta";
+        };
+    }
+
+    public static String instrumento(Instrumento i) {
+        return i == null ? "" : switch (i) {
+            case BOMBO_CON_PLATILLOS -> "Bombo con platillos";
+            case CAJA -> "Caja";
+            case GUITARRA -> "Guitarra";
+            case BANDURRIA -> "Bandurria";
+            case LAUD -> "Laúd";
+            case OTRO -> "Otro";
+        };
+    }
+
+    /** @return fecha corta, p. ej. «8 de enero» */
+    public static String fechaCorta(LocalDate fecha) {
+        return fecha == null ? "" : DateTimeFormatter.ofPattern("d 'de' MMMM", ES).format(fecha);
     }
 
     public static String fecha(LocalDate fecha) {

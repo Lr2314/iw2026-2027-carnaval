@@ -1,0 +1,107 @@
+/* Identidad común del portal y del back-office: tipografía, colores y componentes compartidos. */
+
+@font-face {
+  font-family: "Public Sans Variable";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("fonts/public-sans-latin-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Public Sans Variable";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("fonts/public-sans-latin-ext-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+:root {
+  --c-marino: #0a1f44;
+  --c-marino-2: #0b3a85;
+  --c-azul: #0b5ed7;
+  --c-naranja: #c2410c;
+  --c-morado: #5b2a86;
+  --c-verde: #1f7a5a;
+  --c-banda: #dfe6f1;
+  --c-fondo: #f4f6fb;
+  --c-texto: #0f1b33;
+  --c-suave: #4a5878;
+  --c-borde: #d5dcea;
+  --c-oro-claro: #f8dc7e;
+  --c-oro: #d9a21b;
+  --c-oro-texto: #3b2a00;
+  --radio: 14px;
+  --sombra: 0 2px 10px rgba(10, 31, 68, .10);
+  --fuente: "Public Sans Variable", "Public Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+  font-family: var(--fuente);
+  color: var(--c-texto);
+}
+
+.icono {
+  display: inline-flex;
+  width: 1.25em;
+  height: 1.25em;
+  flex: none;
+  vertical-align: -0.2em;
+}
+.icono svg {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Colores por modalidad (comunes a tarjetas, bloques y etiquetas) */
+.modalidad-chirigota { --c-modalidad: var(--c-naranja); }
+.modalidad-comparsa { --c-modalidad: var(--c-morado); }
+.modalidad-coro { --c-modalidad: var(--c-azul); }
+.modalidad-cuarteto { --c-modalidad: var(--c-verde); }
+
+/* Etiquetas en mayúsculas pequeñas */
+.pildora {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: var(--c-naranja);
+  color: #fff;
+  font-size: .72rem;
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.pildora.suave {
+  background: var(--c-banda);
+  color: var(--c-marino);
+}
+
+/* Insignia de premio: dorada */
+.insignia-premio {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px 4px 8px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--c-oro-claro), var(--c-oro));
+  color: var(--c-oro-texto);
+  font-size: .78rem;
+  font-weight: 800;
+  box-shadow: 0 1px 3px rgba(59, 42, 0, .25);
+}
+.insignia-premio .icono { width: 1.1em !important; height: 1.1em !important; }
+
+/* Estados de una inscripción */
+.estado { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: .78rem; font-weight: 700; }
+.estado-borrador { background: #e8ecf5; color: #33405e; }
+.estado-inscrita { background: #d8f0e6; color: #0f5c40; }
+.estado-subsanacion_pendiente { background: #fde8c8; color: #8a4600; }
+.estado-baja_comunicada { background: #f6d9d9; color: #8a1f1f; }
+
+:focus-visible { outline: 3px solid var(--c-azul); outline-offset: 2px; }

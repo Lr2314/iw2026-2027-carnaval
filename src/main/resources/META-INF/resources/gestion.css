@@ -1,0 +1,40 @@
+/* Back-office: panel de gestión */
+
+.gestion-marca { display: flex; align-items: center; gap: 10px; color: var(--c-marino); font-weight: 800; font-size: 1.05rem; }
+.gestion-marca .icono { color: var(--c-naranja); width: 1.6rem; height: 1.6rem; }
+.gestion-barra { width: 100%; display: flex; align-items: center; gap: 12px; padding: 6px 12px; box-sizing: border-box; }
+.gestion-barra .separador { flex: 1; }
+.gestion-barra .usuario { color: var(--c-suave); font-weight: 600; display: inline-flex; gap: 6px; align-items: center; }
+.boton-web {
+  display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 8px; background: var(--c-marino); color: #fff !important;
+  text-decoration: none; font-weight: 700; font-size: .9rem;
+}
+.boton-web:hover { background: #0e2a5c; }
+
+.gestion-pagina { padding: 8px 12px 40px; max-width: 1200px; margin: 0 auto; box-sizing: border-box; width: 100%; }
+.gestion-titulo { margin: 8px 0 2px; font-size: 1.7rem; font-weight: 800; color: var(--c-marino); }
+.gestion-sub { margin: 0 0 18px; color: var(--c-suave); }
+.tarjeta {
+  background: #fff; border: 1px solid var(--c-borde); border-radius: 12px; padding: 18px 20px; margin-bottom: 18px; box-shadow: 0 1px 4px rgba(10, 31, 68, .06);
+}
+.tarjeta h2, .tarjeta h3 { margin: 0 0 12px; font-size: 1.1rem; font-weight: 800; color: var(--c-marino); }
+
+/* Panel de indicadores */
+.indicadores { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin-bottom: 18px; }
+.indicador { background: #fff; border: 1px solid var(--c-borde); border-left: 5px solid var(--c-azul); border-radius: 12px; padding: 16px 18px; }
+.indicador .cifra { font-size: 2rem; font-weight: 800; color: var(--c-marino); line-height: 1; }
+.indicador .etiqueta { color: var(--c-suave); font-size: .88rem; margin-top: 6px; display: flex; align-items: center; gap: 6px; }
+.indicador.alerta { border-left-color: var(--c-naranja); }
+.indicador.ok { border-left-color: var(--c-verde); }
+.indicador.oro { border-left-color: var(--c-oro); }
+
+/* Lista de comprobación de las bases */
+.comprobacion { list-style: none; margin: 0; padding: 0; }
+.comprobacion li { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; border-bottom: 1px solid #eef1f7; }
+.comprobacion .icono { margin-top: 2px; }
+.comprobacion .mal { color: #a12a0b; }
+.comprobacion .bien { color: var(--c-verde); }
+.aviso-caja { background: #fff4e0; border: 1px solid #f0c987; border-radius: 10px; padding: 12px 16px; margin-bottom: 14px; color: #6b3d00; }
+.aviso-info { background: #e9f1ff; border: 1px solid #b6cdf5; border-radius: 10px; padding: 12px 16px; margin-bottom: 14px; color: #0b2f6b; }
+
+vaadin-grid { --vaadin-grid-cell-padding: 10px; }
